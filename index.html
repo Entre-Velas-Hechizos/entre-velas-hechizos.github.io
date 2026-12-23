@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entre Velas &amp; Hechizos | Brujería Verde, Velas y Tarot Consciente</title>
+  <meta name="description" content="Tienda holística y consultorio online en Bolivia. Brujería Verde, Velas Intencionadas y Tarot Consciente con ética compasiva. Precios en Bs." />
+  <meta name="theme-color" content="#FAF6EE" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+
+  <!-- Tipografías editoriales y limpias -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Paleta exacta de Entre Velas & Hechizos */
+      --crema: #FAF6EE;
+      --crema-card: #FFFFFF;
+      --rosa-suave: #F5E6E4;
+      --verde-salvia: #7D9B76;
+      --verde-salvia-dark: #66835F;
+      --rosa-viejo: #C67B75;
+      --rosa-viejo-dark: #B0645E;
+      --verde-bosque: #2E3B2C;
+      --texto-medio: #4F5F4E;
+      --dorado-festivo: #C8A25A;
+      --borde-suave: #E7DFD2;
+      --sombra: 0 8px 26px rgba(46, 59, 44, 0.08);
+      --sombra-fuerte: 0 14px 38px rgba(46, 59, 44, 0.16);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--crema);
+      color: var(--verde-bosque);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 92px;
+    }
+
+    /* ======================================================
+       BANNER NAVIDEÑO / FIN DE AÑO (Fácil de quitar en enero:
+       solo borra o comenta el div .festive-bar en el HTML)
+       ====================================================== */
+    .festive-bar {
+      background: linear-gradient(90deg, var(--verde-bosque) 0%, #3A4D37 50%, var(--verde-bosque) 100%);
+      color: var(--crema);
+      text-align: center;
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      border-bottom: 2px solid var(--dorado-festivo);
+      position: relative;
+      z-index: 20;
+    }
+
+    .festive-bar span.gold {
+      color: #F2D89B;
+      font-weight: 600;
+    }
+
+    /* Hero con degradado exacto de la marca + destellos suaves de fin de año */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--crema) 0%, var(--crema) 52%, var(--rosa-suave) 100%);
+      padding: 30px 18px 34px;
+      text-align: center;
+      border-bottom: 1px solid var(--borde-suave);
+    }
+
+    .snow-layer {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .spark {
+      position: absolute;
+      top: -12px;
+      color: var(--dorado-festivo);
+      opacity: 0.45;
+      font-size: 12px;
+      animation: floatDown linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatDown {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.4; }
+      100% { transform: translateY(380px) rotate(180deg); opacity: 0; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .logo-frame {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--crema);
+      border: 2.5px solid var(--verde-salvia);
+      box-shadow: 0 0 0 5px rgba(250, 246, 238, 0.9), 0 10px 24px rgba(46, 59, 44, 0.12);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: var(--crema);
+      color: var(--verde-bosque);
+      padding: 12px;
+    }
+
+    .festive-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(200, 162, 90, 0.55);
+      color: var(--verde-bosque);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.15rem, 6vw, 3rem);
+      font-weight: 700;
+      color: var(--verde-bosque);
+      line-height: 1.08;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+
+    .brand-title .amp {
+      color: var(--rosa-viejo);
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .brand-subtitle {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--texto-medio);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .brand-desc {
+      max-width: 560px;
+      margin: 0 auto 20px;
+      font-size: 0.92rem;
+      color: var(--texto-medio);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--verde-salvia);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(125, 155, 118, 0.32);
+    }
+
+    .btn-primary:hover {
+      background: var(--verde-salvia-dark);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--verde-bosque);
+      border: 1.5px solid var(--verde-salvia);
+    }
+
+    .btn-outline:hover {
+      background: #FFFFFF;
+    }
+
+    .btn-insta {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--rosa-viejo-dark);
+      border: 1.5px solid var(--rosa-viejo);
+    }
+
+    .btn-insta:hover {
+      background: #FFFFFF;
+    }
+
+    /* Íconos reales de WhatsApp (wpp.jpg) e Instagram (ig.jpg) */
+    .social-icon {
+      width: 21px;
+      height: 21px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .social-icon.wpp-icon {
+      border-radius: 50%;
+    }
+
+    .social-icon.ig-icon {
+      border-radius: 6px;
+    }
+
+    /* Cinta de confianza / beneficios */
+    .trust-strip {
+      max-width: 1060px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .trust-item {
+      background: #FFFFFF;
+      border: 1px solid var(--borde-suave);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--texto-medio);
+    }
+
+    .trust-item strong {
+      color: var(--verde-bosque);
+      display: block;
+      font-size: 0.83rem;
+    }
+
+    /* Barra sticky: Buscador + Navegación de categorías */
+    .cat-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 246, 238, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borde-suave);
+      margin-top: 18px;
+    }
+
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    /* Sistema de búsqueda inteligente */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 0.98rem;
+      color: var(--texto-medio);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 40px 11px 40px;
+      border-radius: 999px;
+      border: 1.5px solid var(--borde-suave);
+      background: #FFFFFF;
+      color: var(--verde-bosque);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #8E988C;
+    }
+
+    .search-input:focus {
+      border-color: var(--verde-salvia);
+      box-shadow: 0 0 0 3px rgba(125, 155, 118, 0.18);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rosa-suave);
+      color: var(--rosa-viejo-dark);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .search-quick-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 10px;
+      font-size: 0.74rem;
+      color: var(--texto-medio);
+    }
+
+    .search-quick-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-chip {
+      flex: 0 0 auto;
+      background: rgba(125, 155, 118, 0.12);
+      color: var(--verde-bosque);
+      border: 1px solid rgba(125, 155, 118, 0.3);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .quick-chip:hover {
+      background: rgba(125, 155, 118, 0.24);
+    }
+
+    .cat-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cat-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex: 0 0 auto;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--borde-suave);
+      background: #FFFFFF;
+      color: var(--texto-medio);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-pill.active {
+      background: var(--verde-bosque);
+      color: var(--crema);
+      border-color: var(--verde-bosque);
+    }
+
+    .cat-pill.offer-pill:not(.active) {
+      border-color: rgba(198, 123, 117, 0.55);
+      color: var(--rosa-viejo-dark);
+      background: #FFF9F8;
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 22px 16px 32px;
+    }
+
+    .section-block {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--borde-suave);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--verde-bosque);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-note {
+      font-size: 0.8rem;
+      color: var(--texto-medio);
+    }
+
+    .empty-search {
+      background: #FFFFFF;
+      border: 1px dashed var(--borde-suave);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .empty-search h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+      color: var(--verde-bosque);
+    }
+
+    .empty-search p {
+      font-size: 0.86rem;
+      color: var(--texto-medio);
+      margin-bottom: 16px;
+    }
+
+    /* Grid de productos */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--crema-card);
+      border: 1px solid var(--borde-suave);
+      border-radius: var(--radius);
+      box-shadow: var(--sombra);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--sombra-fuerte);
+    }
+
+    /* Resalte especial para tarjetas con descuento o VIP */
+    .card.has-discount {
+      border: 1.5px solid rgba(198, 123, 117, 0.55);
+      background: linear-gradient(180deg, #FFFDFB 0%, #FFFFFF 45%);
+    }
+
+    .card.is-vip-option {
+      border: 1.5px solid rgba(200, 162, 90, 0.65);
+      background: linear-gradient(180deg, #FFFCF5 0%, #FFFFFF 48%);
+    }
+
+    .card-top {
+      position: relative;
+      background: linear-gradient(135deg, var(--crema) 0%, var(--rosa-suave) 100%);
+      padding: 18px 16px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 98px;
+    }
+
+    .card-thumb {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: var(--crema);
+      border: 1px solid rgba(125, 155, 118, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(46, 59, 44, 0.08);
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .badge-discount {
+      background: var(--rosa-viejo);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(198, 123, 117, 0.35);
+    }
+
+    .badge-vip {
+      background: linear-gradient(90deg, #B58C3E, #D1AC63);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(200, 162, 90, 0.35);
+    }
+
+    .badge-featured {
+      background: var(--verde-bosque);
+      color: var(--crema);
+    }
+
+    .badge-online {
+      background: rgba(125, 155, 118, 0.16);
+      color: var(--verde-bosque);
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--verde-bosque);
+    }
+
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--texto-medio);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .card-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .meta-tag {
+      font-size: 0.72rem;
+      color: var(--texto-medio);
+      background: var(--crema);
+      border: 1px solid var(--borde-suave);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #F1EAE0;
+    }
+
+    .price-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-old-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .price-old {
+      font-size: 0.8rem;
+      color: #8E8479;
+      text-decoration: line-through;
+      font-weight: 500;
+    }
+
+    .price-save {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--rosa-viejo-dark);
+      background: var(--rosa-suave);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .price-sub-hint {
+      font-size: 0.71rem;
+      color: var(--texto-medio);
+      font-weight: 500;
+    }
+
+    .price-now {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--verde-bosque);
+      line-height: 1.15;
+    }
+
+    .card.has-discount .price-now {
+      color: var(--rosa-viejo-dark);
+    }
+
+    .btn-add {
+      background: var(--verde-salvia);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease, transform 0.12s ease;
+    }
+
+    .btn-add:hover {
+      background: var(--verde-salvia-dark);
+    }
+
+    /* Bloque ético y de pago QR */
+    .info-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--borde-suave);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .info-panel h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--verde-bosque);
+      margin-bottom: 6px;
+    }
+
+    .info-panel p {
+      font-size: 0.84rem;
+      color: var(--texto-medio);
+    }
+
+    /* Footer exacto en Verde Bosque y Crema */
+    footer {
+      background: var(--verde-bosque);
+      color: var(--crema);
+      text-align: center;
+      padding: 32px 18px 42px;
+      margin-top: 26px;
+    }
+
+    footer .footer-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    footer p {
+      font-size: 0.84rem;
+      color: rgba(250, 246, 238, 0.85);
+      max-width: 520px;
+      margin: 0 auto 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--crema);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 7px 15px;
+      border: 1px solid rgba(250, 246, 238, 0.35);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      background: rgba(250, 246, 238, 0.14);
+    }
+
+    footer small {
+      color: rgba(250, 246, 238, 0.65);
+      font-size: 0.75rem;
+    }
+
+    /* Barra flotante de carrito */
+    .floating-cart {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%) translateY(120px);
+      width: min(92vw, 460px);
+      background: var(--verde-bosque);
+      color: var(--crema);
+      border-radius: 999px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 32px rgba(46, 59, 44, 0.34);
+      cursor: pointer;
+      z-index: 45;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1.5px solid rgba(200, 162, 90, 0.5);
+    }
+
+    .floating-cart.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cart-count-pill {
+      background: var(--rosa-viejo);
+      color: #FFFFFF;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0 8px;
+    }
+
+    .floating-cart-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .floating-cart-right {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #F4DFB0;
+    }
+
+    /* Modales (Personalizador de producto y Carrito) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 32, 23, 0.56);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .overlay {
+        align-items: center;
+        padding: 18px;
+      }
+    }
+
+    .modal {
+      background: var(--crema);
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      animation: slideUp 0.22s ease;
+    }
+
+    @media (min-width: 640px) {
+      .modal {
+        border-radius: 22px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(28px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      background: #FFFFFF;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--borde-suave);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--verde-bosque);
+      line-height: 1.15;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--borde-suave);
+      background: var(--crema);
+      color: var(--verde-bosque);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-content {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .mod-group {
+      background: #FFFFFF;
+      border: 1px solid var(--borde-suave);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .mod-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .mod-group-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--verde-bosque);
+    }
+
+    .mod-group-helper {
+      font-size: 0.76rem;
+      color: var(--texto-medio);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .req-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .req-tag.obligatorio {
+      background: var(--rosa-suave);
+      color: var(--rosa-viejo-dark);
+    }
+
+    .req-tag.opcional {
+      background: rgba(125, 155, 118, 0.16);
+      color: var(--verde-bosque);
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      font-size: 0.84rem;
+      color: var(--verde-bosque);
+    }
+
+    .option-row:hover {
+      background: var(--crema);
+    }
+
+    .option-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .option-row input {
+      accent-color: var(--verde-salvia);
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-price {
+      font-weight: 600;
+      color: var(--verde-salvia-dark);
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+
+    .modal-foot {
+      background: #FFFFFF;
+      padding: 14px 20px;
+      border-top: 1px solid var(--borde-suave);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--borde-suave);
+      border-radius: 999px;
+      background: var(--crema);
+      overflow: hidden;
+    }
+
+    .qty-control button {
+      width: 34px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--verde-bosque);
+      cursor: pointer;
+    }
+
+    .qty-control span {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .error-msg {
+      color: var(--rosa-viejo-dark);
+      background: var(--rosa-suave);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* Elementos del carrito */
+    .cart-item {
+      background: #FFFFFF;
+      border: 1px solid var(--borde-suave);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--verde-bosque);
+    }
+
+    .cart-remove {
+      background: none;
+      border: none;
+      color: var(--rosa-viejo-dark);
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: underline;
+    }
+
+    .cart-item-details {
+      font-size: 0.78rem;
+      color: var(--texto-medio);
+      margin-bottom: 8px;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .savings-banner {
+      background: var(--rosa-suave);
+      color: var(--rosa-viejo-dark);
+      border: 1px dashed var(--rosa-viejo);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--verde-bosque);
+      margin-bottom: 4px;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--borde-suave);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      background: #FFFFFF;
+      color: var(--verde-bosque);
+    }
+
+    .field-group textarea {
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--verde-bosque);
+      color: var(--crema);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 80;
+      transition: transform 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BANNER NAVIDEÑO / FIN DE AÑO (Para quitarlo en enero, borra este bloque) -->
+  <div class="festive-bar">
+    ✨ <span class="gold">Especial de Navidad &amp; Fin de Año:</span> Cierra el año livian@ y abre tus caminos para el 2027 con nuestros combos y rituales de limpieza 🎄🌿
+  </div>
+
+  <!-- HERO / BIENVENIDA -->
+  <header class="hero">
+    <div class="snow-layer" aria-hidden="true">
+      <span class="spark" style="left:8%; animation-duration:9s; animation-delay:0s;">✦</span>
+      <span class="spark" style="left:21%; animation-duration:11s; animation-delay:2s;">❄</span>
+      <span class="spark" style="left:36%; animation-duration:8s; animation-delay:4s;">✧</span>
+      <span class="spark" style="left:54%; animation-duration:12s; animation-delay:1s;">✦</span>
+      <span class="spark" style="left:72%; animation-duration:9.5s; animation-delay:3s;">❄</span>
+      <span class="spark" style="left:88%; animation-duration:10.5s; animation-delay:0.5s;">✧</span>
+    </div>
+
+    <div class="hero-inner">
+      <div class="logo-frame">
+        <!-- Sube tu logo recortado a GitHub con el nombre exacto: logo.jpg -->
+        <img src="logo.jpg" alt="Logo Entre Velas & Hechizos" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" />
+        <div id="logoFallback" class="logo-fallback">
+          <span style="font-size:2.3rem;">🕯️🌿</span>
+          <small style="font-size:0.65rem; font-weight:600; margin-top:2px;">Entre Velas</small>
+        </div>
+      </div>
+
+      <div class="festive-pill">🎄 Edición Fin de Año · Bolivia (Precios en Bs) ✨</div>
+
+      <h1 class="brand-title">Entre Velas <span class="amp">&amp;</span> Hechizos</h1>
+      <p class="brand-subtitle">Brujería Verde · Velas Intencionadas · Tarot Consciente</p>
+      <p class="brand-desc">
+        Tu espacio ético y compasivo de sanación, claridad y apertura de caminos en Bolivia.
+        Elige tu lectura online por WhatsApp o ritual artesanal con velas vestidas con hierbas y realiza tu pedido en segundos.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn btn-primary">🌿 Ver Catálogo y Ofertas</a>
+        <a href="https://wa.me/59176813911?text=Hola%20Entre%20Velas%20%26%20Hechizos%20%F0%9F%8C%BF%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" class="btn btn-outline">
+          <img src="wpp.jpg" alt="WhatsApp" class="social-icon wpp-icon" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='wpp.jgp';}else{this.style.display='none';}" />
+          <span>WhatsApp 76813911</span>
+        </a>
+        <a href="https://instagram.com/entrevelasyhechizos.bo" target="_blank" rel="noopener" class="btn btn-insta">
+          <img src="ig.jpg" alt="Instagram" class="social-icon ig-icon" onerror="this.style.display='none';" />
+          <span>@entrevelasyhechizos.bo</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CINTA DE CONFIANZA -->
+  <section class="trust-strip" aria-label="Información rápida">
+    <div class="trust-item">
+      <span style="font-size:1.35rem;">💚</span>
+      <div><strong>Ética 100% Compasiva</strong>Sanación y apertura; cero amarres ni manipulación.</div>
+    </div>
+    <div class="trust-item">
+      <span style="font-size:1.35rem;">📱</span>
+      <div><strong>Pago fácil por QR Bolivia</strong>Confirmas tu carrito por WhatsApp y coordinamos el QR.</div>
+    </div>
+    <div class="trust-item">
+      <span style="font-size:1.35rem;">🕯️</span>
+      <div><strong>Online o Entrega Física</strong>Tarot 100% online y velas a distancia o para encender en casa/negocio.</div>
+    </div>
+  </section>
+
+  <!-- BUSCADOR + NAVEGACIÓN DE CATEGORÍAS -->
+  <nav class="cat-nav-wrap" id="catalogo" aria-label="Buscador y categorías del catálogo">
+    <div class="nav-inner">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar: tarot, vela, limpieza, pieza, negocio, sahumerio..."
+          autocomplete="off"
+          aria-label="Buscar servicios o productos"
+        />
+        <button type="button" id="searchClearBtn" class="search-clear" aria-label="Borrar búsqueda">×</button>
+      </div>
+
+      <div class="search-quick-row" aria-label="Búsquedas rápidas">
+        <span>Rápido:</span>
+        <button type="button" class="quick-chip" data-quick="tarot">Tarot</button>
+        <button type="button" class="quick-chip" data-quick="limpieza">Limpieza / Pieza</button>
+        <button type="button" class="quick-chip" data-quick="negocio">Negocio (VIP)</button>
+        <button type="button" class="quick-chip" data-quick="sahumerio">Sahumerio</button>
+        <button type="button" class="quick-chip" data-quick="prosperidad">Prosperidad</button>
+        <button type="button" class="quick-chip" data-quick="oferta">Ofertas</button>
+      </div>
+
+      <div class="cat-nav">
+        <button class="cat-pill active" data-filter="todos">✨ Todo el Catálogo</button>
+        <button class="cat-pill offer-pill" data-filter="ofertas">🎄 Ofertas y Combos</button>
+        <button class="cat-pill" data-filter="destacados">⭐ Destacados</button>
+        <button class="cat-pill" data-filter="tarot">🃏 Tarot Consciente</button>
+        <button class="cat-pill" data-filter="velomancia">🕯️ Velomancia y Rituales</button>
+        <button class="cat-pill" data-filter="combos">🌿 Combos Especiales</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CATÁLOGO DINÁMICO -->
+  <main id="catalogContainer"></main>
+
+  <!-- INFORMACIÓN OPERATIVA -->
+  <div style="max-width:1060px; margin:0 auto; padding:0 16px;">
+    <section class="info-panel">
+      <div>
+        <h3>🌿 ¿Cómo funciona tu pedido?</h3>
+        <p>Elige tu lectura, ritual o combo, selecciona la intención obligatoria y súmalo al carrito. Al finalizar, tu pedido llega ordenado directo a nuestro WhatsApp (<strong>76813911</strong>) para enviarte el QR bancario y coordinar horario o entrega.</p>
+      </div>
+      <div>
+        <h3>📜 Diferenciador artesanal</h3>
+        <p>Todos nuestros rituales de Velomancia y Combos incluyen el <strong>Pergamino de Decreto y Manifestación</strong> escrito a mano + inciensos intencionados de regalo, preparados con romero, laurel, manzanilla y canela.</p>
+      </div>
+      <div>
+        <h3>🏪 Limpieza de Hogar y Negocio</h3>
+        <p>¿Necesitas renovar una habitación/pieza o sahumar todo tu negocio antes de recibir el 2027? Prueba nuestro <strong>Combo de 1 Vela (25 Bs)</strong> o el <strong>Combo de 3 Velas Normal (75 Bs) / VIP Negocio (100 Bs)</strong>.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="footer-brand">Entre Velas &amp; Hechizos</div>
+    <p>Brujería Verde · Velas Intencionadas · Tarot Consciente · Bolivia</p>
+    <div class="footer-links">
+      <a href="https://wa.me/59176813911" target="_blank" rel="noopener">
+        <img src="wpp.jpg" alt="WhatsApp" class="social-icon wpp-icon" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='wpp.jgp';}else{this.style.display='none';}" />
+        <span>WhatsApp: 76813911</span>
+      </a>
+      <a href="https://instagram.com/entrevelasyhechizos.bo" target="_blank" rel="noopener">
+        <img src="ig.jpg" alt="Instagram" class="social-icon ig-icon" onerror="this.style.display='none';" />
+        <span>Instagram: @entrevelasyhechizos.bo</span>
+      </a>
+    </div>
+    <small>© 2026 Entre Velas &amp; Hechizos · Espacio de acompañamiento espiritual ético y consciente.</small>
+  </footer>
+
+  <!-- BARRA FLOTANTE DEL CARRITO -->
+  <div id="floatingCart" class="floating-cart" role="button" tabindex="0" aria-label="Ver carrito de pedido">
+    <div class="floating-cart-left">
+      <span id="cartCount" class="cart-count-pill">0</span>
+      <span>Ver mi pedido</span>
+    </div>
+    <div id="cartTotalBar" class="floating-cart-right">0 Bs</div>
+  </div>
+
+  <!-- MODAL DE PERSONALIZACIÓN DE PRODUCTO -->
+  <div id="productModalOverlay" class="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalProdTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalProdTitle">Producto</h3>
+          <div id="modalProdPriceLine" style="font-size:0.86rem; color:var(--texto-medio); margin-top:2px;"></div>
+        </div>
+        <button class="close-btn" id="closeProductModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-content">
+        <p id="modalProdDesc" style="font-size:0.85rem; color:var(--texto-medio); margin-bottom:14px;"></p>
+        <div id="modalError" class="error-msg">Por favor selecciona todas las opciones obligatorias para continuar.</div>
+        <div id="modalModifiers"></div>
+      </div>
+      <div class="modal-foot">
+        <div class="qty-control">
+          <button type="button" id="qtyMinus" aria-label="Disminuir cantidad">−</button>
+          <span id="qtyValue">1</span>
+          <button type="button" id="qtyPlus" aria-label="Aumentar cantidad">+</button>
+        </div>
+        <button type="button" id="confirmAddBtn" class="btn btn-primary" style="flex:1;">
+          Agregar · <span id="modalLiveTotal">0 Bs</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DEL CARRITO Y ENVÍO A WHATSAPP -->
+  <div id="cartModalOverlay" class="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="modal-head">
+        <h3 id="cartTitle">🌿 Tu pedido</h3>
+        <button class="close-btn" id="closeCartModal" aria-label="Cerrar carrito">×</button>
+      </div>
+      <div class="modal-content">
+        <div id="cartSavingsBox" class="savings-banner" style="display:none;"></div>
+        <div id="cartItemsList"></div>
+
+        <div id="checkoutForm" style="margin-top:16px;">
+          <div class="field-group">
+            <label for="clientName">Tu nombre *</label>
+            <input type="text" id="clientName" placeholder="Ej. Camila Rojas" />
+          </div>
+          <div class="field-group">
+            <label for="paymentMethod">Método de pago preferido</label>
+            <select id="paymentMethod">
+              <option value="QR Bancario (Bolivia)">QR Bancario (Bolivia)</option>
+              <option value="Efectivo al recibir (solo entregas locales)">Efectivo al recibir (solo entregas locales)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="clientNotes">Nota opcional (zona de entrega, tipo de negocio, dedicatoria o duda)</label>
+            <textarea id="clientNotes" placeholder="Ej. Es para limpiar mi tienda / Es para regalo de Fin de Año..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:1.05rem;">
+          <span>Total a pagar:</span>
+          <span id="cartModalTotal" style="color:var(--verde-bosque);">0 Bs</span>
+        </div>
+        <button type="button" id="sendWhatsappBtn" class="btn btn-primary" style="width:100%;">
+          <img src="wpp.jpg" alt="WhatsApp" class="social-icon wpp-icon" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='wpp.jgp';}else{this.style.display='none';}" />
+          <span>Confirmar pedido por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Agregado a tu pedido ✨</div>
+
+  <script>
+    const WHATSAPP_NUMBER = "59176813911";
+
+    /* Grupos de modificadores */
+    const MODIFIER_GROUPS = {
+      enfoque_tematica: {
+        title: "Elige el enfoque de tu Lectura Temática",
+        required: true,
+        type: "radio",
+        options: [
+          { label: "Vincular Consciente (patrones, sanación y claridad)", price: 0 },
+          { label: "Laboral, Carrera y Dinero", price: 0 },
+          { label: "Sanando el Presente", price: 0 }
+        ]
+      },
+      intencion_esencial: {
+        title: "Elige la intención de tu Velomancia",
+        required: true,
+        type: "radio",
+        options: [
+          { label: "Claridad Mental", price: 0 },
+          { label: "Limpieza Energética", price: 0 },
+          { label: "Liberación Emocional", price: 0 }
+        ]
+      },
+      intencion_expansiva: {
+        title: "Elige la intención de tu Velomancia",
+        required: true,
+        type: "radio",
+        options: [
+          { label: "Abre Caminos", price: 0 },
+          { label: "Prosperidad y Abundancia", price: 0 },
+          { label: "Armonización Vincular", price: 0 }
+        ]
+      },
+      tipo_ritual_3d: {
+        title: "Elige tu Ritual Profundo de 3 Días",
+        required: true,
+        type: "radio",
+        options: [
+          { label: "Destrabe Energético", price: 0 },
+          { label: "Ritual de los 7 Deseos", price: 0 }
+        ]
+      },
+      intencion_vela: {
+        title: "Elige la intención de tu Vela + Sahumerio",
+        required: true,
+        type: "radio",
+        options: [
+          { label: "Abre Caminos", price: 0 },
+          { label: "Limpieza y Protección", price: 0 },
+          { label: "Prosperidad", price: 0 },
+          { label: "Armonización y Calma", price: 0 }
+        ]
+      },
+      version_3_velas: {
+        title: "Elige la versión de tu Combo de 3 Velas",
+        helper: "La versión Normal es ideal para el hogar o habitaciones; la VIP incluye velas más grandes y sahumerio abundante para todo un negocio o casa completa.",
+        required: true,
+        type: "radio",
+        options: [
+          { label: "Normal (75 Bs) — 3 velas artesanales estándar + sahumerio para hogar/cuartos + Pergamino + 2 inciensos", price: 0 },
+          { label: "VIP Negocio / Espacio Completo (100 Bs) — 3 velas grandes + sahumerio XL para todo un negocio + Pergamino + 3 inciensos", price: 25 }
+        ]
+      },
+      intenciones_3_velas: {
+        title: "Intenciones de tus 3 velas (Vela 1 de Limpieza incluida)",
+        helper: "Elige la Fórmula Completa (lista para activar) o combina hasta 3 intenciones específicas según lo que necesita tu espacio o negocio.",
+        required: true,
+        type: "checkbox",
+        maxSelect: 3,
+        exclusiveIndex: 0, // La opción 0 (Fórmula Completa) es excluyente con elegir sueltas
+        options: [
+          { label: "✨ Fórmula Completa Recomendada (Limpieza + Abre Caminos + Prosperidad)", price: 0 },
+          { label: "🌿 Limpieza Energética y Protección (base recomendada)", price: 0 },
+          { label: "🔑 Abre Caminos y Destrabe", price: 0 },
+          { label: "💰 Prosperidad, Abundancia y Ventas (ideal negocios)", price: 0 },
+          { label: "🌸 Armonización, Calma y Buen Ambiente", price: 0 }
+        ]
+      },
+      modalidad_ritual: {
+        title: "Modalidad del ritual",
+        required: true,
+        type: "radio",
+        options: [
+          { label: "Ritual a distancia con acompañamiento (reporte por WhatsApp)", price: 0 },
+          { label: "Velas preparadas para encender en casa (entrega/envío a coordinar)", price: 0 }
+        ]
+      },
+      extras_tarot: {
+        title: "Extras opcionales de Tarot",
+        required: false,
+        type: "checkbox",
+        options: [
+          { label: "Agregar 1 pregunta extra de Tarot", price: 10 }
+        ]
+      },
+      extras_misticos: {
+        title: "Extras opcionales para potenciar tu pedido",
+        required: false,
+        type: "checkbox",
+        options: [
+          { label: "Agregar 1 pregunta extra de Tarot", price: 10 },
+          { label: "Agregar 1 vela verde preparada extra", price: 20 }
+        ]
+      }
+    };
+
+    /* Catálogo completo con keywords para búsqueda inteligente (incluye sinónimos locales como pieza/cuarto/negocio/limpieza) */
+    const PRODUCTS = [
+      // CATEGORÍA 1: TAROT CONSCIENTE
+      {
+        id: "TC-01",
+        category: "tarot",
+        categoryLabel: "Tarot Consciente",
+        name: "Tarot Consciente — 1 Pregunta Puntual",
+        desc: "Respuesta clara y compasiva para esa duda puntual que necesitas destrabar hoy. Incluye lectura en audio personalizado por WhatsApp + foto de tus cartas.",
+        price: 15,
+        oldPrice: null,
+        featured: false,
+        emoji: "🃏",
+        image: "",
+        tags: ["100% Online", "Audio + Foto"],
+        keywords: ["tarot", "cartas", "1 pregunta", "una pregunta", "duda", "rapida", "online", "whatsapp", "audio", "barato", "economico", "lectura"],
+        modifiers: ["extras_tarot"]
+      },
+      {
+        id: "TC-02",
+        category: "tarot",
+        categoryLabel: "Tarot Consciente",
+        name: "Tarot Consciente — 3 Preguntas (Claridad y Guía)",
+        desc: "Lectura profunda de 3 preguntas para ordenar tu mente, ver tus opciones con claridad y tomar decisiones conscientes. Incluye audio personalizado + fotos de tiradas y guía práctica.",
+        price: 30,
+        oldPrice: null,
+        featured: true,
+        emoji: "🌙",
+        image: "",
+        tags: ["100% Online", "Más pedido"],
+        keywords: ["tarot", "cartas", "3 preguntas", "tres preguntas", "claridad", "guia", "decisiones", "online", "whatsapp", "audio", "lectura"],
+        modifiers: ["extras_tarot"]
+      },
+      {
+        id: "TC-03",
+        category: "tarot",
+        categoryLabel: "Tarot Consciente",
+        name: "Tarot Consciente — 5 Preguntas (Lectura Profunda)",
+        desc: "Exploración amplia y amorosa de 5 preguntas sobre tu momento actual, aprendizajes y caminos disponibles. Incluye audio detallado por WhatsApp + fotos de todas tus cartas.",
+        price: 45,
+        oldPrice: null,
+        featured: false,
+        emoji: "✨",
+        image: "",
+        tags: ["100% Online", "Exploración amplia"],
+        keywords: ["tarot", "cartas", "5 preguntas", "cinco preguntas", "profunda", "completa", "online", "whatsapp", "audio", "lectura"],
+        modifiers: ["extras_tarot"]
+      },
+      {
+        id: "TC-04",
+        category: "tarot",
+        categoryLabel: "Tarot Consciente",
+        name: "Lectura Temática Especial",
+        desc: "Sesión enfocada en un área clave de tu vida para sanar patrones, ganar perspectiva y avanzar con claridad. Incluye audio profundo por WhatsApp + fotos de tu tirada.",
+        price: 55,
+        oldPrice: null,
+        featured: false,
+        emoji: "🔮",
+        image: "",
+        tags: ["100% Online", "3 enfoques a elegir"],
+        keywords: ["tarot", "cartas", "tematica", "especial", "amor", "pareja", "vinculo", "vincular", "trabajo", "dinero", "carrera", "sanacion", "presente", "online", "lectura"],
+        modifiers: ["enfoque_tematica", "extras_tarot"]
+      },
+
+      // CATEGORÍA 2: VELOMANCIA Y RITUALES VERDES
+      {
+        id: "VV-01",
+        category: "velomancia",
+        categoryLabel: "Velomancia y Rituales Verdes",
+        name: "Velomancia Verde: Claridad, Limpieza o Liberación",
+        desc: "Trabajo artesanal de Brujería Verde con 2 velas vestidas con hierbas naturales (romero, manzanilla y laurel). Incluye Pergamino de Decreto y Manifestación + 1 incienso intencionado de regalo.",
+        price: 50,
+        oldPrice: null,
+        featured: false,
+        emoji: "🕯️",
+        image: "",
+        tags: ["2 velas + hierbas", "Pergamino + 1 incienso"],
+        keywords: ["velomancia", "vela", "velas", "ritual", "brujeria verde", "claridad", "limpieza", "energetica", "liberacion", "emocional", "hierbas", "romero", "laurel", "pergamino", "incienso"],
+        modifiers: ["intencion_esencial", "modalidad_ritual", "extras_misticos"]
+      },
+      {
+        id: "VV-02",
+        category: "velomancia",
+        categoryLabel: "Velomancia y Rituales Verdes",
+        name: "Velomancia Verde: Abre Caminos, Prosperidad o Armonización",
+        desc: "Trabajo artesanal con 2 velas vestidas con hierbas específicas (canela, laurel y romero) para activar movimiento, abundancia y armonía. Incluye Pergamino de Decreto y Manifestación + 1 incienso de regalo.",
+        price: 60,
+        oldPrice: null,
+        featured: true,
+        emoji: "🌿",
+        image: "",
+        tags: ["2 velas + hierbas", "Pergamino + 1 incienso"],
+        keywords: ["velomancia", "vela", "velas", "ritual", "abre caminos", "prosperidad", "abundancia", "dinero", "negocio", "armonizacion", "amor", "pareja", "canela", "pergamino"],
+        modifiers: ["intencion_expansiva", "modalidad_ritual", "extras_misticos"]
+      },
+      {
+        id: "VV-03",
+        category: "velomancia",
+        categoryLabel: "Velomancia y Rituales Verdes",
+        name: "Ritual Profundo de 3 Días (Destrabe / 7 Deseos)",
+        desc: "Ciclo completo de 3 días con 3 velas artesanales vestidas con hierbas y guía paso a paso para una transformación sostenida. Incluye Pergamino de Decreto y Manifestación + 4 inciensos intencionados de regalo.",
+        price: 120,
+        oldPrice: null,
+        featured: false,
+        emoji: "🌟",
+        image: "",
+        tags: ["Ciclo 3 días · 3 velas", "4 inciensos de regalo"],
+        keywords: ["ritual", "profundo", "3 dias", "tres dias", "3 velas", "tres velas", "destrabe", "7 deseos", "siete deseos", "velomancia", "vela", "velas", "ano nuevo", "fin de ano"],
+        modifiers: ["tipo_ritual_3d", "modalidad_ritual", "extras_misticos"]
+      },
+
+      // CATEGORÍA 3: COMBOS ESPECIALES (DESCUENTOS + NUEVO COMBO 3 VELAS NORMAL/VIP)
+      {
+        id: "CB-03",
+        category: "combos",
+        categoryLabel: "Combos Especiales",
+        name: "Combo Vela Intencionada (1 Vela + Sahumerio)",
+        desc: "Combo físico listo para encender en casa y limpiar una habitación o espacio puntual. Incluye 1 vela artesanal vestida con hierbas + 1 sahumerio natural preparado con plantas específicas + Pergamino breve de Decreto y Manifestación + 1 incienso de regalo.",
+        price: 25,
+        oldPrice: 30,
+        featured: true,
+        emoji: "🪵",
+        image: "",
+        tags: ["Producto físico", "1 Vela + Sahumerio", "Ideal 1 pieza/cuarto"],
+        keywords: ["vela", "velas", "combo", "sahumerio", "sahumar", "limpieza", "pieza", "una pieza", "cuarto", "habitacion", "casa", "hogar", "espacio", "proteccion", "abre caminos", "prosperidad", "oferta", "descuento", "regalo", "navidad"],
+        modifiers: ["intencion_vela", "extras_misticos"]
+      },
+      {
+        id: "CB-04",
+        category: "combos",
+        categoryLabel: "Combos Especiales",
+        name: "Combo 3 Velas + Sahumerio (Normal o VIP Negocio)",
+        desc: "Kit físico completo de 3 velas vestidas con hierbas + sahumerio natural para renovación profunda de tu hogar o negocio. Elige versión Normal (75 Bs) o VIP Negocio (100 Bs) con velas más grandes y sahumerio XL para sahumar todo un local comercial o casa completa.",
+        price: 75,
+        oldPrice: null,
+        pricePrefix: "Desde",
+        vipHint: "Normal 75 Bs · VIP Negocio 100 Bs",
+        isVipOption: true,
+        featured: true,
+        emoji: "🏪",
+        image: "",
+        tags: ["3 Velas + Sahumerio", "Normal 75 Bs / VIP 100 Bs", "Hogar o Negocio"],
+        keywords: ["3 velas", "tres velas", "vela", "velas", "vip", "normal", "negocio", "tienda", "local", "empresa", "ventas", "clientes", "sahumerio", "sahumar", "limpieza", "pieza", "casa completa", "hogar", "prosperidad", "abre caminos", "grande", "velas grandes", "combo", "regalo", "fin de ano"],
+        modifiers: ["version_3_velas", "intenciones_3_velas", "extras_misticos"]
+      },
+      {
+        id: "CB-01",
+        category: "combos",
+        categoryLabel: "Combos Especiales",
+        name: "Combo Despertar Verde",
+        desc: "Combina claridad mental y renovación energética: Tarot Consciente 3 Preguntas (Claridad y Guía) + Velomancia Verde de 2 velas (Claridad, Limpieza o Liberación) + Pergamino de Decreto y Manifestación + 1 incienso de regalo.",
+        price: 70,
+        oldPrice: 80,
+        featured: true,
+        emoji: "🌱",
+        image: "",
+        tags: ["Tarot + Velomancia", "Ahorras 10 Bs"],
+        keywords: ["combo", "despertar", "verde", "tarot", "velomancia", "vela", "velas", "limpieza", "claridad", "liberacion", "oferta", "descuento", "ahorro", "navidad", "fin de ano"],
+        modifiers: ["intencion_esencial", "modalidad_ritual", "extras_misticos"]
+      },
+      {
+        id: "CB-02",
+        category: "combos",
+        categoryLabel: "Combos Especiales",
+        name: "Combo Renovación Total",
+        desc: "Nuestra experiencia más completa de guía y apertura de caminos: Lectura Temática Especial + Velomancia Verde de 2 velas (Abre Caminos, Prosperidad o Armonización) + Pergamino de Decreto y Manifestación + 2 inciensos de regalo.",
+        price: 95,
+        oldPrice: 115,
+        featured: true,
+        emoji: "🌸",
+        image: "",
+        tags: ["Experiencia completa", "2 inciensos · Ahorras 20 Bs"],
+        keywords: ["combo", "renovacion", "total", "tarot", "tematica", "velomancia", "vela", "velas", "abre caminos", "prosperidad", "abundancia", "amor", "trabajo", "oferta", "descuento", "ahorro", "navidad", "fin de ano"],
+        modifiers: ["enfoque_tematica", "intencion_expansiva", "modalidad_ritual", "extras_misticos"]
+      }
+    ];
+
+    const CATEGORY_META = [
+      { key: "combos", title: "🎄 Combos Especiales & Kits de Limpieza", note: "Ofertas con descuento + Kits de 1 y 3 velas (Normal / VIP)" },
+      { key: "tarot", title: "🃏 Tarot Consciente", note: "100% online por WhatsApp (audio + fotos)" },
+      { key: "velomancia", title: "🕯️ Velomancia y Rituales Verdes", note: "2 a 3 velas + Pergamino de Decreto + incienso" }
+    ];
+
+    let activeFilter = "todos";
+    let searchQuery = "";
+    let cart = [];
+    let currentProduct = null;
+    let modalQty = 1;
+
+    const catalogContainer = document.getElementById("catalogContainer");
+    const searchInput = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+    const floatingCart = document.getElementById("floatingCart");
+    const cartCountEl = document.getElementById("cartCount");
+    const cartTotalBarEl = document.getElementById("cartTotalBar");
+    const productModalOverlay = document.getElementById("productModalOverlay");
+    const cartModalOverlay = document.getElementById("cartModalOverlay");
+    const toastEl = document.getElementById("toast");
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function matchesSearch(product, rawQuery) {
+      const q = normalizeText(rawQuery);
+      if (!q) return true;
+
+      // Construye texto buscable completo: nombre, descripción, categoría, etiquetas, SKU, palabras clave y modificadores
+      const modText = product.modifiers
+        .map(mk => {
+          const g = MODIFIER_GROUPS[mk];
+          return g ? `${g.title} ${g.options.map(o => o.label).join(" ")}` : "";
+        })
+        .join(" ");
+
+      const haystack = normalizeText([
+        product.id,
+        product.name,
+        product.desc,
+        product.categoryLabel,
+        product.vipHint || "",
+        (product.tags || []).join(" "),
+        (product.keywords || []).join(" "),
+        modText
+      ].join(" "));
+
+      // Permite múltiples palabras en cualquier orden (ej: "vela negocio", "una pieza", "tarot amor")
+      const stopWords = new Set(["de", "la", "el", "en", "para", "con", "y", "o", "un", "los", "las"]);
+      const tokens = q.split(/\s+/).filter(t => t && !stopWords.has(t));
+      if (tokens.length === 0) return haystack.includes(q);
+
+      return tokens.every(tok => haystack.includes(tok));
+    }
+
+    function createCardHTML(p) {
+      const hasDiscount = p.oldPrice && p.oldPrice > p.price;
+      const savings = hasDiscount ? (p.oldPrice - p.price) : 0;
+      const pct = hasDiscount ? Math.round((savings / p.oldPrice) * 100) : 0;
+
+      const thumbContent = p.image
+        ? `<img src="${p.image}" alt="${p.name}" />`
+        : `<span aria-hidden="true">${p.emoji}</span>`;
+
+      const badges = [];
+      if (hasDiscount) {
+        badges.push(`<span class="badge badge-discount">🔥 -${pct}% · Ahorras ${savings} Bs</span>`);
+      }
+      if (p.isVipOption) {
+        badges.push(`<span class="badge badge-vip">👑 Normal &amp; VIP Negocio</span>`);
+      }
+      if (p.featured) {
+        badges.push(`<span class="badge badge-featured">⭐ Destacado</span>`);
+      }
+      if (p.category === "tarot") {
+        badges.push(`<span class="badge badge-online">Online</span>`);
+      }
+
+      let priceHTML = "";
+      if (hasDiscount) {
+        priceHTML = `
+          <div class="price-box">
+            <div class="price-old-row">
+              <span class="price-old">${p.oldPrice} Bs</span>
+              <span class="price-save">−${savings} Bs</span>
+            </div>
+            <span class="price-now">${p.price} Bs</span>
+          </div>`;
+      } else if (p.vipHint) {
+        priceHTML = `
+          <div class="price-box">
+            <span class="price-sub-hint">${p.vipHint}</span>
+            <span class="price-now">${p.pricePrefix ? p.pricePrefix + " " : ""}${p.price} Bs</span>
+          </div>`;
+      } else {
+        priceHTML = `
+          <div class="price-box">
+            <span class="price-now">${p.price} Bs</span>
+          </div>`;
+      }
+
+      const cardClasses = [
+        "card",
+        hasDiscount ? "has-discount" : "",
+        p.isVipOption ? "is-vip-option" : ""
+      ].filter(Boolean).join(" ");
+
+      return `
+        <article class="${cardClasses}">
+          <div class="card-top">
+            <div class="card-thumb">${thumbContent}</div>
+            <div>
+              <div class="card-badges">${badges.join("")}</div>
+              <h3 class="card-title">${p.name}</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-meta-tags">
+              ${p.tags.map(t => `<span class="meta-tag">${t}</span>`).join("")}
+            </div>
+            <div class="card-footer">
+              ${priceHTML}
+              <button type="button" class="btn-add" onclick="openProductModal('${p.id}')">Elegir +</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalog() {
+      let html = "";
+
+      // Si hay texto en el buscador, muestra resultados instantáneos priorizados
+      if (searchQuery.trim() !== "") {
+        const results = PRODUCTS.filter(p => matchesSearch(p, searchQuery));
+        if (results.length === 0) {
+          html = `
+            <div class="empty-search">
+              <h3>No encontramos "${searchQuery}" en el catálogo 🌿</h3>
+              <p>Prueba buscando palabras como <strong>tarot</strong>, <strong>vela</strong>, <strong>limpieza</strong>, <strong>pieza</strong>, <strong>negocio</strong> o escríbenos directo por WhatsApp para asesorarte.</p>
+              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                <button type="button" class="btn btn-outline" onclick="clearSearch()">Ver todo el catálogo</button>
+                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Entre Velas & Hechizos 🌿 buscaba información sobre: ' + searchQuery)}" target="_blank" rel="noopener" class="btn btn-primary">Consultar por WhatsApp</a>
+              </div>
+            </div>
+          `;
+        } else {
+          html = `
+            <section class="section-block">
+              <div class="section-header">
+                <h2 class="section-title">🔍 Resultados para "${searchQuery}"</h2>
+                <span class="section-note">${results.length} ${results.length === 1 ? "opción encontrada" : "opciones encontradas"}</span>
+              </div>
+              <div class="product-grid">${results.map(createCardHTML).join("")}</div>
+            </section>
+          `;
+        }
+        catalogContainer.innerHTML = html;
+        return;
+      }
+
+      if (activeFilter === "todos") {
+        const featuredList = PRODUCTS.filter(p => p.featured);
+        html += `
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">⭐ Destacados &amp; Ofertas de Fin de Año</h2>
+              <span class="section-note">Los favoritos para empezar hoy</span>
+            </div>
+            <div class="product-grid">${featuredList.map(createCardHTML).join("")}</div>
+          </section>
+        `;
+
+        CATEGORY_META.forEach(cat => {
+          const items = PRODUCTS.filter(p => p.category === cat.key);
+          html += `
+            <section class="section-block">
+              <div class="section-header">
+                <h2 class="section-title">${cat.title}</h2>
+                <span class="section-note">${cat.note}</span>
+              </div>
+              <div class="product-grid">${items.map(createCardHTML).join("")}</div>
+            </section>
+          `;
+        });
+      } else if (activeFilter === "ofertas") {
+        const items = PRODUCTS.filter(p => (p.oldPrice && p.oldPrice > p.price) || p.category === "combos");
+        html = `
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">🎄 Ofertas y Combos Especiales</h2>
+              <span class="section-note">Descuentos activos + Kit de 3 Velas Normal / VIP</span>
+            </div>
+            <div class="product-grid">${items.map(createCardHTML).join("")}</div>
+          </section>
+        `;
+      } else if (activeFilter === "destacados") {
+        const items = PRODUCTS.filter(p => p.featured);
+        html = `
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">⭐ Servicios Destacados</h2>
+              <span class="section-note">Nuestra selección recomendada</span>
+            </div>
+            <div class="product-grid">${items.map(createCardHTML).join("")}</div>
+          </section>
+        `;
+      } else {
+        const cat = CATEGORY_META.find(c => c.key === activeFilter);
+        const items = PRODUCTS.filter(p => p.category === activeFilter);
+        html = `
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">${cat.title}</h2>
+              <span class="section-note">${cat.note}</span>
+            </div>
+            <div class="product-grid">${items.map(createCardHTML).join("")}</div>
+          </section>
+        `;
+      }
+
+      catalogContainer.innerHTML = html;
+    }
+
+    // Eventos del buscador
+    function updateSearchUI() {
+      searchClearBtn.classList.toggle("visible", searchQuery.trim().length > 0);
+      renderCatalog();
+    }
+
+    window.clearSearch = function() {
+      searchQuery = "";
+      searchInput.value = "";
+      updateSearchUI();
+    };
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      updateSearchUI();
+    });
+
+    searchClearBtn.addEventListener("click", () => {
+      clearSearch();
+      searchInput.focus();
+    });
+
+    document.querySelectorAll(".quick-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        searchQuery = chip.dataset.quick;
+        searchInput.value = searchQuery;
+        updateSearchUI();
+      });
+    });
+
+    // Filtros de categorías
+    document.querySelectorAll(".cat-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        // Limpia búsqueda al tocar una categoría específica
+        if (searchQuery.trim() !== "") {
+          searchQuery = "";
+          searchInput.value = "";
+          searchClearBtn.classList.remove("visible");
+        }
+        renderCatalog();
+      });
+    });
+
+    // Manejo inteligente de checkboxes con límite máximo y opción "Fórmula Completa" excluyente
+    window.handleModifierChange = function(groupKey, changedInput) {
+      const group = MODIFIER_GROUPS[groupKey];
+      if (group && group.type === "checkbox") {
+        const allBoxes = Array.from(document.querySelectorAll(`input[name="mod_${groupKey}"]`));
+        const changedVal = Number(changedInput.value);
+
+        // Si existe una opción "Fórmula Completa" excluyente (exclusiveIndex)
+        if (typeof group.exclusiveIndex === "number" && changedInput.checked) {
+          if (changedVal === group.exclusiveIndex) {
+            allBoxes.forEach(box => {
+              if (Number(box.value) !== group.exclusiveIndex) box.checked = false;
+            });
+          } else {
+            const exclBox = allBoxes.find(b => Number(b.value) === group.exclusiveIndex);
+            if (exclBox) exclBox.checked = false;
+          }
+        }
+
+        // Si existe máximo de selecciones (ej. hasta 3 intenciones para las 3 velas)
+        if (group.maxSelect) {
+          const checkedBoxes = allBoxes.filter(b => b.checked);
+          if (checkedBoxes.length > group.maxSelect) {
+            changedInput.checked = false;
+            showToast(`Puedes elegir hasta ${group.maxSelect} intenciones 🕯️`);
+          }
+        }
+      }
+      updateModalLiveTotal();
+    };
+
+    // Abrir modal de producto
+    window.openProductModal = function(productId) {
+      currentProduct = PRODUCTS.find(p => p.id === productId);
+      if (!currentProduct) return;
+      modalQty = 1;
+
+      document.getElementById("modalProdTitle").textContent = currentProduct.name;
+      document.getElementById("modalProdDesc").textContent = currentProduct.desc;
+      document.getElementById("qtyValue").textContent = "1";
+      document.getElementById("modalError").style.display = "none";
+
+      let priceLine = "";
+      if (currentProduct.oldPrice) {
+        priceLine = `<span style="text-decoration:line-through; color:#8E8479; margin-right:6px;">${currentProduct.oldPrice} Bs</span>
+           <strong style="color:var(--rosa-viejo-dark);">${currentProduct.price} Bs</strong>
+           <span class="price-save" style="margin-left:6px;">Ahorras ${currentProduct.oldPrice - currentProduct.price} Bs</span>`;
+      } else if (currentProduct.vipHint) {
+        priceLine = `<strong style="color:var(--verde-bosque);">${currentProduct.vipHint}</strong>`;
+      } else {
+        priceLine = `<strong style="color:var(--verde-bosque);">${currentProduct.price} Bs</strong>`;
+      }
+      document.getElementById("modalProdPriceLine").innerHTML = priceLine;
+
+      const modContainer = document.getElementById("modalModifiers");
+      modContainer.innerHTML = currentProduct.modifiers.map(groupKey => {
+        const group = MODIFIER_GROUPS[groupKey];
+        const tagClass = group.required ? "obligatorio" : "opcional";
+        const tagText = group.required
+          ? (group.maxSelect ? `Obligatorio (hasta ${group.maxSelect})` : "Obligatorio")
+          : "Opcional";
+        return `
+          <div class="mod-group" data-group="${groupKey}">
+            <div class="mod-group-head">
+              <span class="mod-group-title">${group.title}</span>
+              <span class="req-tag ${tagClass}">${tagText}</span>
+            </div>
+            ${group.helper ? `<p class="mod-group-helper">${group.helper}</p>` : ""}
+            ${group.options.map((opt, idx) => `
+              <label class="option-row">
+                <span class="option-left">
+                  <input type="${group.type}" name="mod_${groupKey}" value="${idx}" onchange="handleModifierChange('${groupKey}', this)" />
+                  <span>${opt.label}</span>
+                </span>
+                ${opt.price > 0 ? `<span class="option-price">+${opt.price} Bs</span>` : ""}
+              </label>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+
+      updateModalLiveTotal();
+      productModalOverlay.classList.add("open");
+      productModalOverlay.setAttribute("aria-hidden", "false");
+    };
+
+    function getSelectedModifiers() {
+      const selected = [];
+      let extrasSum = 0;
+      let missingRequired = false;
+
+      currentProduct.modifiers.forEach(groupKey => {
+        const group = MODIFIER_GROUPS[groupKey];
+        const checked = document.querySelectorAll(`input[name="mod_${groupKey}"]:checked`);
+        if (group.required && checked.length === 0) {
+          missingRequired = true;
+        }
+        checked.forEach(input => {
+          const opt = group.options[Number(input.value)];
+          selected.push({ groupTitle: group.title, label: opt.label, price: opt.price });
+          extrasSum += opt.price;
+        });
+      });
+
+      return { selected, extrasSum, missingRequired };
+    }
+
+    window.updateModalLiveTotal = function() {
+      if (!currentProduct) return;
+      const { extrasSum } = getSelectedModifiers();
+      const total = (currentProduct.price + extrasSum) * modalQty;
+      document.getElementById("modalLiveTotal").textContent = `${total} Bs`;
+    };
+
+    document.getElementById("qtyMinus").addEventListener("click", () => {
+      if (modalQty > 1) {
+        modalQty--;
+        document.getElementById("qtyValue").textContent = modalQty;
+        updateModalLiveTotal();
+      }
+    });
+
+    document.getElementById("qtyPlus").addEventListener("click", () => {
+      modalQty++;
+      document.getElementById("qtyValue").textContent = modalQty;
+      updateModalLiveTotal();
+    });
+
+    document.getElementById("confirmAddBtn").addEventListener("click", () => {
+      const { selected, extrasSum, missingRequired } = getSelectedModifiers();
+      if (missingRequired) {
+        document.getElementById("modalError").style.display = "block";
+        return;
+      }
+
+      const unitPrice = currentProduct.price + extrasSum;
+      const unitSavings = currentProduct.oldPrice ? (currentProduct.oldPrice - currentProduct.price) : 0;
+
+      cart.push({
+        uid: Date.now() + Math.random(),
+        productId: currentProduct.id,
+        name: currentProduct.name,
+        qty: modalQty,
+        unitPrice,
+        unitSavings,
+        options: selected
+      });
+
+      closeProductModal();
+      updateCartUI();
+      showToast("Agregado a tu pedido 🌿");
+    });
+
+    function closeProductModal() {
+      productModalOverlay.classList.remove("open");
+      productModalOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeProductModal").addEventListener("click", closeProductModal);
+    productModalOverlay.addEventListener("click", e => {
+      if (e.target === productModalOverlay) closeProductModal();
+    });
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalBs = cart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
+      const totalSavings = cart.reduce((acc, item) => acc + (item.unitSavings * item.qty), 0);
+
+      cartCountEl.textContent = totalItems;
+      cartTotalBarEl.textContent = `${totalBs} Bs`;
+      document.getElementById("cartModalTotal").textContent = `${totalBs} Bs`;
+
+      if (totalItems > 0) {
+        floatingCart.classList.add("visible");
+      } else {
+        floatingCart.classList.remove("visible");
+      }
+
+      const savingsBox = document.getElementById("cartSavingsBox");
+      if (totalSavings > 0) {
+        savingsBox.style.display = "block";
+        savingsBox.textContent = `🎉 ¡Estás ahorrando ${totalSavings} Bs con nuestras ofertas!`;
+      } else {
+        savingsBox.style.display = "none";
+      }
+
+      const listEl = document.getElementById("cartItemsList");
+      if (cart.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center; color:var(--texto-medio); padding:20px 0;">Tu carrito está vacío. Elige un servicio para comenzar 🌿</p>`;
+        document.getElementById("checkoutForm").style.display = "none";
+        document.getElementById("sendWhatsappBtn").disabled = true;
+        document.getElementById("sendWhatsappBtn").style.opacity = "0.5";
+      } else {
+        document.getElementById("checkoutForm").style.display = "block";
+        document.getElementById("sendWhatsappBtn").disabled = false;
+        document.getElementById("sendWhatsappBtn").style.opacity = "1";
+        listEl.innerHTML = cart.map((item, idx) => `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <div class="cart-item-name">${item.qty}× ${item.name}</div>
+              <button type="button" class="cart-remove" onclick="removeCartItem(${idx})">Quitar</button>
+            </div>
+            ${item.options.length > 0
+              ? `<div class="cart-item-details">${item.options.map(o => `• ${o.label}${o.price > 0 ? ` (+${o.price} Bs)` : ""}`).join("<br>")}</div>`
+              : ""}
+            <div class="cart-item-bottom">
+              <span style="color:var(--texto-medio); font-weight:400;">SKU: ${item.productId}</span>
+              <span>${item.unitPrice * item.qty} Bs</span>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    window.removeCartItem = function(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    };
+
+    function openCartModal() {
+      updateCartUI();
+      cartModalOverlay.classList.add("open");
+      cartModalOverlay.setAttribute("aria-hidden", "false");
+    }
+
+    function closeCartModal() {
+      cartModalOverlay.classList.remove("open");
+      cartModalOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    floatingCart.addEventListener("click", openCartModal);
+    document.getElementById("closeCartModal").addEventListener("click", closeCartModal);
+    cartModalOverlay.addEventListener("click", e => {
+      if (e.target === cartModalOverlay) closeCartModal();
+    });
+
+    // Generar mensaje limpio de WhatsApp
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      if (cart.length === 0) return;
+
+      const name = document.getElementById("clientName").value.trim();
+      if (!name) {
+        alert("Por favor escribe tu nombre para poder atenderte con cariño 🌿");
+        document.getElementById("clientName").focus();
+        return;
+      }
+
+      const payment = document.getElementById("paymentMethod").value;
+      const notes = document.getElementById("clientNotes").value.trim();
+      const totalBs = cart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
+      const totalSavings = cart.reduce((acc, item) => acc + (item.unitSavings * item.qty), 0);
+
+      let msg = `Hola *Entre Velas & Hechizos* 🕯️🌿\nQuiero confirmar el siguiente pedido:\n\n`;
+      msg += `👤 *Nombre:* ${name}\n`;
+      msg += `💳 *Pago:* ${payment}\n`;
+      msg += `━━━━━━━━━━━━━━━\n`;
+
+      cart.forEach((item, i) => {
+        msg += `*${i + 1}. ${item.qty}x ${item.name}* — ${item.unitPrice * item.qty} Bs\n`;
+        item.options.forEach(o => {
+          msg += `   ↳ ${o.label}${o.price > 0 ? ` (+${o.price} Bs)` : ""}\n`;
+        });
+      });
+
+      msg += `━━━━━━━━━━━━━━━\n`;
+      if (totalSavings > 0) {
+        msg += `✨ *Ahorro en ofertas:* ${totalSavings} Bs\n`;
+      }
+      msg += `💚 *TOTAL: ${totalBs} Bs*\n`;
+      if (notes) {
+        msg += `\n📝 *Nota:* ${notes}\n`;
+      }
+      msg += `\nQuedo atent@ para coordinar el QR y los detalles. ¡Gracias! ✨`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    // Inicializar tienda
+    renderCatalog();
+  </script>
+</body>
+</html>
